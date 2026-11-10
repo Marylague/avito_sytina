@@ -4,6 +4,7 @@ import (
 	"crypto/rand"
 	"fmt"
 	"math/big"
+	"unicode"
 )
 
 const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
@@ -19,4 +20,17 @@ func RandomString(length int) string {
 	}
 
 	return string(b)
+}
+
+// делает смешанный регистр: первая буква заглавная, остальные маленькие / чередование
+func MixCase(s string) string {
+	runes := []rune(s)
+	for i, r := range runes {
+		if i%2 == 0 {
+			runes[i] = unicode.ToUpper(r)
+		} else {
+			runes[i] = unicode.ToLower(r)
+		}
+	}
+	return string(runes)
 }
