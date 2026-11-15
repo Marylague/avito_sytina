@@ -32,6 +32,7 @@ func TestSuiteRun(t *testing.T) {
 }
 
 func (s *TestSuite) SetupSuite() {
+	time.Sleep(800 * time.Millisecond) //даем время серверу
 	base.SetupSuite()
 	base.Precondition("авторизация")
 	s.loginData = auth.Login(s.T(), os.Getenv("TEST_LOGIN"), os.Getenv("TEST_PASSWORD"))
@@ -45,6 +46,7 @@ func (s *TestSuite) TearDownSuite() {
 
 // негативные сценарии избранного
 func (s *TestSuite) TestFavoritesNegative() {
+	time.Sleep(800 * time.Millisecond) //даем время серверу
 	// своё объявление → 403
 	title := "My ad " + utils.RandomString(6)
 	created := advertisement.CreateAdvertisement(s.T(), s.loginData.Token, title, "описание", 100, 1, s.photoPath)
@@ -76,6 +78,7 @@ func (s *TestSuite) TestFavoritesNegative() {
 
 // позитивные
 func (s *TestSuite) TestFavoritesPositive() {
+	time.Sleep(800 * time.Millisecond)                                                               //даем время серверу
 	foreignAdID := advList.FindForeignAdvertisementID(s.T(), s.loginData.Token, s.loginData.User.Id) // берем любое чужое объявление
 
 	// чистим если объявление у нас уже в избранном:
@@ -113,6 +116,7 @@ func (s *TestSuite) TestFavoritesPositive() {
 			require.NotEqual(s.T(), foreignAdID, item.Advertisement.Id)
 		}
 	})
+	time.Sleep(800 * time.Millisecond) //даем время серверу
 }
 
 func assertError(t *testing.T, raw *http.Response) {

@@ -47,6 +47,7 @@ func (s *TestSuite) TearDownSuite() {
 
 // позитивный: создаём объявление со всеми параметрами
 func (s *TestSuite) TestCreateAdvertisementPositive() {
+	time.Sleep(800 * time.Millisecond) //даем время серверу
 	title := "Тест объявление " + utils.RandomString(8)
 	description := "Описание тестового объявления " + utils.RandomString(20)
 	price := 1500.50
@@ -86,10 +87,12 @@ func (s *TestSuite) TestCreateAdvertisementPositive() {
 
 	// чистимся
 	advertisement.DeleteAdvertisement(s.T(), s.loginData.Token, created.Id)
+	time.Sleep(800 * time.Millisecond) //даем время серверу
 }
 
 // негативные сценарии создания
 func (s *TestSuite) TestCreateAdvertisementNegative() {
+	time.Sleep(800 * time.Millisecond) //даем время серверу
 	s.Run("пустой title → 400", func() {
 		raw := advertisement.CreateAdvertisementRaw(s.T(), s.loginData.Token, "", "описание", 100, 1, s.photoPath)
 		defer raw.Body.Close()
@@ -125,6 +128,7 @@ func (s *TestSuite) TestCreateAdvertisementNegative() {
 		require.Equal(s.T(), http.StatusBadRequest, raw.StatusCode)
 		assertErrorBody(s.T(), raw)
 	})
+	time.Sleep(800 * time.Millisecond) //даем время серверу
 }
 
 func assertErrorBody(t *testing.T, raw *http.Response) {
