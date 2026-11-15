@@ -53,3 +53,41 @@ TEST_PASSWORD=your_password
 ```bash
   golangci-lint run
 ```
+
+## Структура тестов
+
+- `tests/scenarios/myAdvertisement/` — получение своих объявлений
+- `tests/scenarios/advertisementSearch/` — поиск объявлений по названию
+- `tests/scenarios/advertisementCreate/` — создание объявления (позитив + негатив)
+- `tests/scenarios/favorites/` — работа с избранным (позитив + негатив)
+
+## Запуск конкретных наборов тестов
+
+```bash
+# Все тесты
+go test -v ./...
+
+# Только создание объявлений
+go test -v ./tests/scenarios/advertisementCreate/
+
+# Только избранное
+go test -v ./tests/scenarios/favorites/
+
+# Только поиск
+go test -v ./tests/scenarios/advertisementSearch/
+```
+
+
+### Тестовые данные
+
+Для создания объявлений нужна картинка:
+
+```text
+  testdata/photo1.jpg
+```
+
+для прогона тестов без кэширования можно прогонять следующим образом:
+
+```text
+  go test -v {path} -count=1
+```
