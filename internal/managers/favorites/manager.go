@@ -40,14 +40,17 @@ func GetFavoritesList(t *testing.T, token string) models.FavoriteListResponse {
 	return resp
 }
 
-// удаляет из избранного
-func RemoveFromFavorites(t *testing.T, token, adID string) {
-	raw := client.HttpDeleteFavorite(t, token, adID)
-	defer raw.Body.Close()
-	require.Equal(t, http.StatusNoContent, raw.StatusCode)
-}
-
 // для негативных
 func AddToFavoritesRaw(t *testing.T, token, adID string) *http.Response {
 	return client.HttpPostFavorite(t, token, adID)
+}
+
+// удаляет из избранного и возврщает сырой response
+func RemoveFromFavoritesRaw(t *testing.T, token, adID string) *http.Response {
+	return client.HttpDeleteFavorite(t, token, adID)
+}
+
+// для негативных тестов получения списка (возвращает сырой response)
+func GetFavoritesListRaw(t *testing.T, token string) *http.Response {
+	return client.HttpGetFavorites(t, token)
 }

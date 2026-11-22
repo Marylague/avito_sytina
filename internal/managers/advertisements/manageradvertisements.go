@@ -24,17 +24,3 @@ func GetAdvertisementsList(t *testing.T, token, text string) models.Advertisemen
 
 	return resp
 }
-
-// ищет любое объявление, которое не принадлежит текущему пользователю
-func FindForeignAdvertisementID(t *testing.T, token, currentUserID string) string {
-	list := GetAdvertisementsList(t, token, "") // все объявления
-
-	for _, item := range list.Items {
-		if item.UserId != currentUserID && item.Id != "" {
-			return item.Id
-		}
-	}
-
-	t.Fatal("не удалось найти чужое объявление. Попробуй создать объявление с другого аккаунта")
-	return ""
-}
