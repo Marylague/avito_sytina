@@ -93,3 +93,50 @@ go test -v ./tests/scenarios/advertisementSearch/
 ```text
   go test -v {path} -count=1
 ```
+
+## UI-тесты
+UI-тесты лежат в web-tests-students и запускаются отдельно от Go. Нужен Node.js. Все команды ниже выполняйте из этой папки, не из корня репозитория.
+
+### Первый запуск:
+``` bash
+cd web-tests-students
+npm ci
+npx playwright install chromium
+```
+
+Если локального .env ещё нет, скопируйте образец и впишите email и пароль учебного аккаунта:
+
+``` bash
+Copy-Item .env.example .env
+```
+``` text
+BASE_URL=https://testboard.avito.com
+E2E_USER_EMAIL=your_login
+E2E_USER_PASSWORD=your_password
+```
+Файл .env в git не попадает. В репозитории остаётся только .env.example.
+Запуск:
+### оба обязательных сценария
+``` bash
+npm test -- tests/practice
+```
+
+### только пустая форма
+``` bash
+npm test -- tests/practice -g "пустая форма"
+```
+
+### только вход через API и проверка профиля
+``` bash
+npm test -- tests/practice -g "Вход через API"
+```
+
+### весь набор три раза подряд
+``` bash
+npm test -- tests/practice --repeat-each=3
+```
+
+### HTML-отчёт последнего прогона
+``` bash
+npm run report
+```
